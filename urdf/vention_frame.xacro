@@ -1,0 +1,353 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    Vention frame and table of the Zeus cell (Vention design 511882, v60).
+
+    The frame is given as 33 boxes, one per CAD part (extrusions, plates, tabletop, wheels). Each box is
+    the bounding box of its part and is used for both the visual and the collision geometry. All values
+    are in the lab world: metres, z up, origin on the floor.
+  -->
+  <xacro:macro name="vention_frame" params="parent">
+    <material name="vention_blue"><color rgba="0.10 0.25 0.38 1.0"/></material>
+    <material name="vention_tabletop"><color rgba="0.80 0.80 0.78 1.0"/></material>
+
+    <joint name="vention_frame_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="vention_frame"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="vention_frame">
+      <!-- Vention part STEXT0021485 -->
+      <visual name="frame_00">
+        <origin xyz="-0.09234 0.242695 0.8135" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.09 0.045"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_00">
+        <origin xyz="-0.09234 0.242695 0.8135" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.09 0.045"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0020630 -->
+      <visual name="frame_01">
+        <origin xyz="0.62766 0.242695 0.476" rpy="0 0 0"/>
+        <geometry><box size="0.045 0.09 0.63"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_01">
+        <origin xyz="0.62766 0.242695 0.476" rpy="0 0 0"/>
+        <geometry><box size="0.045 0.09 0.63"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0021485 -->
+      <visual name="frame_02">
+        <origin xyz="-0.09234 0.242695 0.1385" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.09 0.045"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_02">
+        <origin xyz="-0.09234 0.242695 0.1385" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.09 0.045"/></geometry>
+      </collision>
+      <!-- Vention part STSP0100003 -->
+      <visual name="frame_03">
+        <origin xyz="-0.76734 0.242695 0.11" rpy="0 0 0"/>
+        <geometry><box size="0.125 0.088 0.012"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_03">
+        <origin xyz="-0.76734 0.242695 0.11" rpy="0 0 0"/>
+        <geometry><box size="0.125 0.088 0.012"/></geometry>
+      </collision>
+      <!-- Vention part STSP0100003 -->
+      <visual name="frame_04">
+        <origin xyz="0.58266 0.242695 0.11" rpy="0 0 0"/>
+        <geometry><box size="0.125 0.088 0.012"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_04">
+        <origin xyz="0.58266 0.242695 0.11" rpy="0 0 0"/>
+        <geometry><box size="0.125 0.088 0.012"/></geometry>
+      </collision>
+      <!-- Vention part MOWL0030002 -->
+      <visual name="frame_05">
+        <origin xyz="-0.783574 0.242695 0.052" rpy="0 0 0"/>
+        <geometry><box size="0.122468 0.09 0.104"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_05">
+        <origin xyz="-0.783574 0.242695 0.052" rpy="0 0 0"/>
+        <geometry><box size="0.122468 0.09 0.104"/></geometry>
+      </collision>
+      <!-- Vention part MOWL0030002 -->
+      <visual name="frame_06">
+        <origin xyz="0.598895 0.242695 0.052" rpy="0 0 0"/>
+        <geometry><box size="0.122468 0.09 0.104"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_06">
+        <origin xyz="0.598895 0.242695 0.052" rpy="0 0 0"/>
+        <geometry><box size="0.122468 0.09 0.104"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0051530 -->
+      <visual name="frame_07">
+        <origin xyz="0.11016 0.332695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_07">
+        <origin xyz="0.11016 0.332695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0051530 -->
+      <visual name="frame_08">
+        <origin xyz="0.02016 0.332695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_08">
+        <origin xyz="0.02016 0.332695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0051530 -->
+      <visual name="frame_09">
+        <origin xyz="0.11016 0.422695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_09">
+        <origin xyz="0.11016 0.422695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0051530 -->
+      <visual name="frame_10">
+        <origin xyz="0.02016 0.422695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_10">
+        <origin xyz="0.02016 0.422695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0051530 -->
+      <visual name="frame_11">
+        <origin xyz="-0.29484 0.332695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_11">
+        <origin xyz="-0.29484 0.332695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0051530 -->
+      <visual name="frame_12">
+        <origin xyz="-0.20484 0.332695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_12">
+        <origin xyz="-0.20484 0.332695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0051530 -->
+      <visual name="frame_13">
+        <origin xyz="-0.29484 0.422695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_13">
+        <origin xyz="-0.29484 0.422695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0051530 -->
+      <visual name="frame_14">
+        <origin xyz="-0.20484 0.422695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_14">
+        <origin xyz="-0.20484 0.422695 0.881" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.09 1.53"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0020630 -->
+      <visual name="frame_15">
+        <origin xyz="-0.81234 0.242695 0.476" rpy="0 0 0"/>
+        <geometry><box size="0.045 0.09 0.63"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_15">
+        <origin xyz="-0.81234 0.242695 0.476" rpy="0 0 0"/>
+        <geometry><box size="0.045 0.09 0.63"/></geometry>
+      </collision>
+      <!-- Vention part STGP0010002 -->
+      <visual name="frame_16">
+        <origin xyz="-0.34284 0.377695 1.601" rpy="0 0 0"/>
+        <geometry><box size="0.006 0.178 0.088"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_16">
+        <origin xyz="-0.34284 0.377695 1.601" rpy="0 0 0"/>
+        <geometry><box size="0.006 0.178 0.088"/></geometry>
+      </collision>
+      <!-- Vention part STGP0010002 -->
+      <visual name="frame_17">
+        <origin xyz="0.15816 0.377695 1.601" rpy="0 0 0"/>
+        <geometry><box size="0.006 0.178 0.088"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_17">
+        <origin xyz="0.15816 0.377695 1.601" rpy="0 0 0"/>
+        <geometry><box size="0.006 0.178 0.088"/></geometry>
+      </collision>
+      <!-- Vention part STRB0010002 -->
+      <visual name="frame_18">
+        <origin xyz="0.16891 0.377695 1.466" rpy="0 0 0"/>
+        <geometry><box size="0.0275 0.18 0.18"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_18">
+        <origin xyz="0.16891 0.377695 1.466" rpy="0 0 0"/>
+        <geometry><box size="0.0275 0.18 0.18"/></geometry>
+      </collision>
+      <!-- Vention part STRB0010002 -->
+      <visual name="frame_19">
+        <origin xyz="-0.35359 0.377695 1.466" rpy="0 0 0"/>
+        <geometry><box size="0.0275 0.18 0.18"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_19">
+        <origin xyz="-0.35359 0.377695 1.466" rpy="0 0 0"/>
+        <geometry><box size="0.0275 0.18 0.18"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0020540 -->
+      <visual name="frame_20">
+        <origin xyz="0.60516 -0.072305 0.1385" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.54 0.045"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_20">
+        <origin xyz="0.60516 -0.072305 0.1385" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.54 0.045"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0020540 -->
+      <visual name="frame_21">
+        <origin xyz="-0.78984 -0.072305 0.1385" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.54 0.045"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_21">
+        <origin xyz="-0.78984 -0.072305 0.1385" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.54 0.045"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0021485 -->
+      <visual name="frame_22">
+        <origin xyz="-0.09234 -0.387305 0.1385" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.09 0.045"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_22">
+        <origin xyz="-0.09234 -0.387305 0.1385" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.09 0.045"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0021485 -->
+      <visual name="frame_23">
+        <origin xyz="-0.09234 -0.387305 0.8135" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.09 0.045"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_23">
+        <origin xyz="-0.09234 -0.387305 0.8135" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.09 0.045"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0020630 -->
+      <visual name="frame_24">
+        <origin xyz="0.62766 -0.387305 0.476" rpy="0 0 0"/>
+        <geometry><box size="0.045 0.09 0.63"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_24">
+        <origin xyz="0.62766 -0.387305 0.476" rpy="0 0 0"/>
+        <geometry><box size="0.045 0.09 0.63"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0020630 -->
+      <visual name="frame_25">
+        <origin xyz="-0.81234 -0.387305 0.476" rpy="0 0 0"/>
+        <geometry><box size="0.045 0.09 0.63"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_25">
+        <origin xyz="-0.81234 -0.387305 0.476" rpy="0 0 0"/>
+        <geometry><box size="0.045 0.09 0.63"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0020540 -->
+      <visual name="frame_26">
+        <origin xyz="-0.78984 -0.072305 0.8135" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.54 0.045"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_26">
+        <origin xyz="-0.78984 -0.072305 0.8135" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.54 0.045"/></geometry>
+      </collision>
+      <!-- Vention part STEXT0020540 -->
+      <visual name="frame_27">
+        <origin xyz="0.60516 -0.072305 0.8135" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.54 0.045"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_27">
+        <origin xyz="0.60516 -0.072305 0.8135" rpy="0 0 0"/>
+        <geometry><box size="0.09 0.54 0.045"/></geometry>
+      </collision>
+      <!-- tabletop -->
+      <visual name="tabletop">
+        <origin xyz="-0.09234 -0.072305 0.839175" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.72 0.00635"/></geometry>
+        <material name="vention_tabletop"/>
+      </visual>
+      <collision name="tabletop">
+        <origin xyz="-0.09234 -0.072305 0.839175" rpy="0 0 0"/>
+        <geometry><box size="1.485 0.72 0.00635"/></geometry>
+      </collision>
+      <!-- Vention part STSP0100003 -->
+      <visual name="frame_29">
+        <origin xyz="0.58266 -0.387305 0.11" rpy="0 0 0"/>
+        <geometry><box size="0.125 0.088 0.012"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_29">
+        <origin xyz="0.58266 -0.387305 0.11" rpy="0 0 0"/>
+        <geometry><box size="0.125 0.088 0.012"/></geometry>
+      </collision>
+      <!-- Vention part MOWL0030002 -->
+      <visual name="frame_30">
+        <origin xyz="0.598895 -0.387305 0.052" rpy="0 0 0"/>
+        <geometry><box size="0.122468 0.09 0.104"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_30">
+        <origin xyz="0.598895 -0.387305 0.052" rpy="0 0 0"/>
+        <geometry><box size="0.122468 0.09 0.104"/></geometry>
+      </collision>
+      <!-- Vention part STSP0100003 -->
+      <visual name="frame_31">
+        <origin xyz="-0.76734 -0.387305 0.11" rpy="0 0 0"/>
+        <geometry><box size="0.125 0.088 0.012"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_31">
+        <origin xyz="-0.76734 -0.387305 0.11" rpy="0 0 0"/>
+        <geometry><box size="0.125 0.088 0.012"/></geometry>
+      </collision>
+      <!-- Vention part MOWL0030002 -->
+      <visual name="frame_32">
+        <origin xyz="-0.783574 -0.387305 0.052" rpy="0 0 0"/>
+        <geometry><box size="0.122468 0.09 0.104"/></geometry>
+        <material name="vention_blue"/>
+      </visual>
+      <collision name="frame_32">
+        <origin xyz="-0.783574 -0.387305 0.052" rpy="0 0 0"/>
+        <geometry><box size="0.122468 0.09 0.104"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+</robot>
