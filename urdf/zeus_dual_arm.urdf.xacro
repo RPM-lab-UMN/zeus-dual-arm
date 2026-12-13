@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<robot name="zeus_dual_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    Zeus dual-arm cell of the RPM Lab: Vention frame and table, and two UR5e arms (Thunder and Lightning),
+    each with a Robotiq 2F-85.
+
+    Needs two ROS 2 packages (see README.md):
+      ur_description       Universal Robots' description package
+      robotiq_description  from PickNikRobotics/ros2_robotiq_gripper
+
+    Generate the plain URDF with:
+      xacro urdf/zeus_dual_arm.urdf.xacro > urdf/zeus_dual_arm.urdf
+
+    Root link "world" is the lab world: metres, z up, origin on the floor.
+  -->
+
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+  <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_85_macro.urdf.xacro"/>
+  <xacro:include filename="$(find robotiq_description)/urdf/ur_to_robotiq_adapter.urdf.xacro"/>
+  <xacro:include filename="vention_frame.xacro"/>
+
+  <!-- Folder with the factory kinematics calibration of each arm (<arm>_kinematics.yaml), relative to this file -->
+  <xacro:property name="calibration_dir" value="../calibration"/>
+
+  <!--
+    One arm: a UR5e with its own factory calibration, the Robotiq coupling, and a stock 2F-85.
+    Every link and joint name starts with "<arm>_", for example thunder_base_link, thunder_tool0.
+    The origin block is the pose of <arm>_base_link in the lab world.
+  -->
+  <xacro:macro name="zeus_arm" params="arm *origin">
+    <xacro:ur_robot
+      name="${arm}"
+      tf_prefix="${arm}_"
+      parent="world"
+      joint_limits_parameters_file="$(find ur_description)/config/ur5e/joint_limits.yaml"
+      kinematics_parameters_file="${calibration_dir}/${arm}_kinematics.yaml"
+      physical_parameters_file="$(find ur_description)/config/ur5e/physical_parameters.yaml"
+      visual_parameters_file="$(find ur_description)/config/ur5e/visual_parameters.yaml">
+      <xacro:insert_block name="origin"/>
+    </xacro:ur_robot>
+
+    <xacro:ur_to_robotiq
+      prefix="${arm}_"
+      parent="${arm}_tool0"
+      child="${arm}_gripper_mount"
+      rotation="0.0"/>
+
+    <xacro:robotiq_gripper
+      name="${arm}_gripper"
+      prefix="${arm}_"
+      parent="${arm}_gripper_mount"
+      include_ros2_control="false">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:robotiq_gripper>
+  </xacro:macro>
+
+  <link name="world"/>
+
+  <xacro:vention_frame parent="world"/>
+
+  <!--
+    Both arms are mounted sideways on the outer faces of the two pillars, mirrored, with the base cable
+    pointing down. Poses of base_link in the lab world:
+      Thunder    quaternion (w, x, y, z) = ( 0.5, 0.5,  0.5,  0.5)
+      Lightning  quaternion (w, x, y, z) = ( 0.5, 0.5, -0.5, -0.5)
+  -->
+  <xacro:zeus_arm arm="thunder">
+    <origin xyz="0.17766 0.377695 1.466" rpy="${pi/2} 0 ${pi/2}"/>
+  </xacro:zeus_arm>
+
+  <xacro:zeus_arm arm="lightning">
+    <origin xyz="-0.36234 0.377695 1.466" rpy="${pi/2} 0 ${-pi/2}"/>
+  </xacro:zeus_arm>
+</robot>
